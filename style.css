@@ -1,0 +1,397 @@
+:root {
+  /* Couleurs principales mode clair */
+  --couleur-fond-principal: #f8f9fa;
+  --couleur-fond-secondaire: #ffffff;
+  --couleur-fond-tertiaire: #e9ecef;
+  --couleur-texte-principal: #212529;
+  --couleur-texte-secondaire: #6c757d;
+  --couleur-accent-principal: #007bff;
+  --couleur-accent-secondaire: #0056b3;
+  --couleur-bordure: #dee2e6;
+  --ombre-normale: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --ombre-survol: 0 8px 15px rgba(0, 0, 0, 0.15);
+  
+  /* Couleurs des boutons */
+  --bouton-nombre: #ffffff;
+  --bouton-nombre-survol: #f8f9fa;
+  --bouton-operateur: #007bff;
+  --bouton-operateur-survol: #0056b3;
+  --bouton-secondaire: #6c757d;
+  --bouton-secondaire-survol: #5a6268;
+  --bouton-egal: #28a745;
+  --bouton-egal-survol: #218838;
+}
+
+[data-theme="dark"] {
+  /* Couleurs principales mode sombre */
+  --couleur-fond-principal: #1a1a1a;
+  --couleur-fond-secondaire: #2d2d2d;
+  --couleur-fond-tertiaire: #404040;
+  --couleur-texte-principal: #ffffff;
+  --couleur-texte-secondaire: #adb5bd;
+  --couleur-accent-principal: #4dabf7;
+  --couleur-accent-secondaire: #339af0;
+  --couleur-bordure: #495057;
+  --ombre-normale: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --ombre-survol: 0 8px 15px rgba(0, 0, 0, 0.4);
+  
+  /* Couleurs des boutons mode sombre */
+  --bouton-nombre: #404040;
+  --bouton-nombre-survol: #4a4a4a;
+  --bouton-operateur: #4dabf7;
+  --bouton-operateur-survol: #339af0;
+  --bouton-secondaire: #6c757d;
+  --bouton-secondaire-survol: #7a8288;
+  --bouton-egal: #51cf66;
+  --bouton-egal-survol: #40c057;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--couleur-fond-principal);
+  color: var(--couleur-texte-principal);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .conteneur {
+    grid-template-columns: 400px 1fr;
+  }
+}
+
+.enveloppe-calculatrice {
+  background: var(--couleur-fond-secondaire);
+  border-radius: 16px;
+  box-shadow: var(--ombre-normale);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.enveloppe-calculatrice:hover {
+  box-shadow: var(--ombre-survol);
+}
+
+.en-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--couleur-fond-tertiaire);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.en-tete h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--couleur-texte-principal);
+}
+
+.basculeur-theme {
+  background: transparent;
+  border: 2px solid var(--couleur-bordure);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.basculeur-theme:hover {
+  border-color: var(--couleur-accent-principal);
+  background: var(--couleur-accent-principal);
+  color: white;
+}
+
+.calculator {
+  padding: 2rem;
+}
+
+.section-affichage {
+  margin-bottom: 2rem;
+}
+
+.affichage {
+  background: var(--couleur-fond-tertiaire);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: right;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.expression {
+  color: var(--couleur-texte-secondaire);
+  font-size: 1rem;
+  min-height: 1.5rem;
+  margin-bottom: 0.5rem;
+  word-wrap: break-word;
+}
+
+.resultat {
+  color: var(--couleur-texte-principal);
+  font-size: 2.5rem;
+  font-weight: 600;
+  min-height: 3rem;
+  line-height: 1.2;
+}
+
+.grille-boutons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.btn {
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--bouton-nombre);
+  color: var(--couleur-texte-principal);
+  border: 1px solid var(--couleur-bordure);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-normale);
+}
+
+.btn:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+.bouton-nombre {
+  background: var(--bouton-nombre);
+}
+
+.bouton-nombre:hover {
+  background: var(--bouton-nombre-survol);
+}
+
+.bouton-operateur {
+  background: var(--bouton-operateur);
+  color: white;
+}
+
+.bouton-operateur:hover {
+  background: var(--bouton-operateur-survol);
+}
+
+.bouton-secondaire {
+  background: var(--bouton-secondaire);
+  color: white;
+}
+
+.bouton-secondaire:hover {
+  background: var(--bouton-secondaire-survol);
+}
+
+.bouton-egal {
+  background: var(--bouton-egal);
+  color: white;
+  grid-row: span 2;
+}
+
+.bouton-egal:hover {
+  background: var(--bouton-egal-survol);
+}
+
+.etendre-deux {
+  grid-column: span 2;
+}
+
+/* Section historique */
+.section-historique {
+  background: var(--couleur-fond-secondaire);
+  border-radius: 16px;
+  box-shadow: var(--ombre-normale);
+  overflow: hidden;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.en-tete-historique {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--couleur-fond-tertiaire);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.en-tete-historique h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--couleur-texte-principal);
+}
+
+.bouton-effacer-historique {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.bouton-effacer-historique:hover {
+  background: var(--couleur-fond-tertiaire);
+}
+
+.contenu-historique {
+  padding: 1rem 2rem 2rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.element-historique {
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  background: var(--couleur-fond-tertiaire);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.element-historique:hover {
+  background: var(--couleur-fond-principal);
+}
+
+.expression-historique {
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.resultat-historique {
+  color: var(--couleur-texte-principal);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.aucun-historique {
+  color: var(--couleur-texte-secondaire);
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+}
+
+/* Design adaptatif */
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+  
+  .calculator {
+    padding: 1.5rem;
+  }
+  
+  .en-tete {
+    padding: 1rem 1.5rem;
+  }
+  
+  .en-tete h1 {
+    font-size: 1.25rem;
+  }
+  
+  .resultat {
+    font-size: 2rem;
+  }
+  
+  .btn {
+    padding: 0.75rem;
+    font-size: 1.1rem;
+    min-height: 50px;
+  }
+  
+  .grille-boutons {
+    gap: 0.75rem;
+  }
+  
+  .contenu-historique {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .resultat {
+    font-size: 1.75rem;
+  }
+  
+  .btn {
+    padding: 0.5rem;
+    font-size: 1rem;
+    min-height: 45px;
+  }
+  
+  .grille-boutons {
+    gap: 0.5rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.element-historique {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Barre de défilement personnalisée */
+.contenu-historique::-webkit-scrollbar {
+  width: 6px;
+}
+
+.contenu-historique::-webkit-scrollbar-track {
+  background: var(--couleur-fond-tertiaire);
+  border-radius: 3px;
+}
+
+.contenu-historique::-webkit-scrollbar-thumb {
+  background: var(--couleur-accent-principal);
+  border-radius: 3px;
+}
+
+.contenu-historique::-webkit-scrollbar-thumb:hover {
+  background: var(--couleur-accent-secondaire);
+}

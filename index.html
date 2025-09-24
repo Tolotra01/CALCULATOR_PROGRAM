@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice Moderne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="conteneur">
+        <div class="enveloppe-calculatrice">
+            <header class="en-tete">
+                <h1>Calculatrice</h1>
+                <button id="theme-toggle" class="basculeur-theme" aria-label="Changer le thème">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </header>
+            
+            <div class="calculator">
+                <div class="section-affichage">
+                    <div class="affichage">
+                        <div class="expression" id="expression"></div>
+                        <div class="resultat" id="result">0</div>
+                    </div>
+                </div>
+                
+                <div class="grille-boutons">
+                    <button class="btn bouton-secondaire" data-action="clear">C</button>
+                    <button class="btn bouton-secondaire" data-action="delete">⌫</button>
+                    <button class="btn bouton-secondaire" data-action="operator" data-value="/">/</button>
+                    <button class="btn bouton-operateur" data-action="operator" data-value="*">×</button>
+                    
+                    <button class="btn bouton-nombre" data-action="number" data-value="7">7</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="8">8</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="9">9</button>
+                    <button class="btn bouton-operateur" data-action="operator" data-value="-">-</button>
+                    
+                    <button class="btn bouton-nombre" data-action="number" data-value="4">4</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="5">5</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="6">6</button>
+                    <button class="btn bouton-operateur" data-action="operator" data-value="+">+</button>
+                    
+                    <button class="btn bouton-nombre" data-action="number" data-value="1">1</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="2">2</button>
+                    <button class="btn bouton-nombre" data-action="number" data-value="3">3</button>
+                    <button class="btn bouton-egal etendre-deux" data-action="equals">=</button>
+                    
+                    <button class="btn bouton-nombre etendre-deux" data-action="number" data-value="0">0</button>
+                    <button class="btn bouton-nombre" data-action="decimal">.</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-historique">
+            <div class="en-tete-historique">
+                <h2>Historique</h2>
+                <button id="clear-history" class="bouton-effacer-historique" aria-label="Effacer l'historique">
+                    🗑️
+                </button>
+            </div>
+            <div class="contenu-historique" id="history">
+                <p class="aucun-historique">Aucun calcul effectué</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
